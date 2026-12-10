@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sona Chai — Golden Blends, Slowly Brewed</title>
+  <meta name="description" content="Premium small-batch Indian chai. Hand-blended masala, kadak assam and kahwa." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__brand">SONA <span>CHAI</span></div>
+    <div class="loader__bar"><span></span></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <a href="#hero" class="logo" aria-label="Sona Chai home">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.2" />
+        <path d="M20 8c7 5 9 12 0 24C11 20 13 13 20 8Z" fill="none" stroke="currentColor" stroke-width="1.4" />
+        <path d="M20 12v20" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+      <span>SONA <em>CHAI</em></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Main">
+      <a href="#hero" data-link="hero">Home</a>
+      <a href="#collection" data-link="collection">Collection</a>
+      <a href="#story" data-link="story">Our Story</a>
+      <a href="#experience" data-link="experience">Experience</a>
+      <a href="#footer" data-link="footer">Contact</a>
+    </nav>
+
+    <div class="nav__right">
+      <button class="cart" id="cartBtn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 11H6.2L5 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <span class="cart__count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="menu" id="menu">
+    <a href="#hero">Home</a>
+    <a href="#collection">Collection</a>
+    <a href="#story">Our Story</a>
+    <a href="#experience">Experience</a>
+    <a href="#footer">Contact</a>
+  </div>
+
+  <!-- Fixed 3D canvas -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="section hero" id="hero">
+      <div class="hero__content">
+        <p class="eyebrow" data-intro>Small-batch · Hand-blended · Indian chai</p>
+        <h1>
+          <span class="line"><span>The Art of</span></span>
+          <span class="line"><span><em>Golden</em> Chai</span></span>
+        </h1>
+        <p class="lead" data-intro>
+          Whole spices, estate-grown leaf and slow patience — blended into a cup that feels like an occasion.
+        </p>
+        <div class="hero__actions" data-intro>
+          <a href="#collection" class="btn btn--gold">Explore the Collection</a>
+          <a href="#story" class="btn btn--ghost">Our Story</a>
+        </div>
+      </div>
+      <div class="scroll-hint" data-intro><span></span>Scroll</div>
+    </section>
+
+    <!-- 2. COLLECTION -->
+    <section class="section collection" id="collection">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">The Collection</p>
+        <h2>Three blends. <em>One ritual.</em></h2>
+      </header>
+
+      <div class="cards">
+        <article class="card" data-tin="0" data-reveal>
+          <span class="card__tag">Bestseller</span>
+          <h3>Royal Masala</h3>
+          <p>Cardamom, cinnamon, clove and ginger folded into bold Assam leaf.</p>
+          <div class="card__foot">
+            <span class="price">₹ 449 <small>/ 100 g</small></span>
+            <button class="btn btn--small" data-add="Royal Masala">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="card" data-tin="1" data-reveal>
+          <span class="card__tag">Strong &amp; Malty</span>
+          <h3>Kadak Assam</h3>
+          <p>Full-bodied CTC leaf for the proper roadside-stall kind of cup.</p>
+          <div class="card__foot">
+            <span class="price">₹ 399 <small>/ 100 g</small></span>
+            <button class="btn btn--small" data-add="Kadak Assam">Add to cart</button>
+          </div>
+        </article>
+
+        <article class="card" data-tin="2" data-reveal>
+          <span class="card__tag">Limited</span>
+          <h3>Kashmiri Kahwa</h3>
+          <p>Green tea, saffron, almond and rose petals. Light, floral, golden.</p>
+          <div class="card__foot">
+            <span class="price">₹ 599 <small>/ 50 g</small></span>
+            <button class="btn btn--small" data-add="Kashmiri Kahwa">Add to cart</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. CRAFT & STORY -->
+    <section class="section story" id="story">
+      <div class="story__content">
+        <p class="eyebrow" data-reveal>Craft &amp; Story</p>
+        <h2 data-reveal>From hillside <em>to your cup</em></h2>
+        <p data-reveal>
+          Every Sona blend begins on a hillside garden, where leaves are picked by hand and withered slowly in the open air.
+          We then blend each batch with whole spices — ground fresh, never from powder — so the aroma reaches you before the first sip.
+        </p>
+        <p data-reveal>
+          No shortcuts, no artificial flavour. Just tea made the way it was meant to be: unhurried, generous and warm.
+        </p>
+
+        <ul class="stats" data-reveal>
+          <li><strong><span data-count="100">0</span>%</strong>Hand-blended</li>
+          <li><strong><span data-count="7">0</span></strong>Whole spices</li>
+          <li><strong><span data-count="24">0</span>h</strong>Slow-dried</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. TEA EXPERIENCE -->
+    <section class="section experience" id="experience">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">The Tea Experience</p>
+        <h2>Four steps to <em>pure comfort</em></h2>
+      </header>
+
+      <div class="steps">
+        <div class="steps__line"><span></span></div>
+        <ol class="steps__list">
+          <li class="step"><b>01</b><h3>Boil</h3><p>Bring water and milk to a gentle rolling boil.</p></li>
+          <li class="step"><b>02</b><h3>Steep</h3><p>Add a heaped spoon of Sona and let the colour bloom.</p></li>
+          <li class="step"><b>03</b><h3>Strain</h3><p>Pour through a fine strainer, golden and fragrant.</p></li>
+          <li class="step"><b>04</b><h3>Sip</h3><p>Slow down. This is the part we made it for.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer class="footer" id="footer">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo">SONA <em>CHAI</em></div>
+          <p>Premium small-batch chai, blended with care and shipped across India.</p>
+          <form class="newsletter" id="newsletter">
+            <input type="email" placeholder="Your email address" required aria-label="Email address" />
+            <button type="submit" class="btn btn--gold btn--small">Join</button>
+          </form>
+        </div>
+
+        <div class="footer__col">
+          <h4>Explore</h4>
+          <a href="#collection">Collection</a>
+          <a href="#story">Our Story</a>
+          <a href="#experience">Experience</a>
+          <a href="#hero">Back to top</a>
+        </div>
+
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@sonachai.example">hello@sonachai.example</a>
+          <a href="tel:+910000000000">+91 00000 00000</a>
+          <span>12 Tea Estate Road,<br />Mumbai, India</span>
+        </div>
+
+        <div class="footer__col">
+          <h4>Follow</h4>
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="X / Twitter">X / Twitter</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> Sona Chai. All rights reserved.</span>
+        <span>Crafted with patience &amp; spice.</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Libraries (classic scripts → globals) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- Three.js via import map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
